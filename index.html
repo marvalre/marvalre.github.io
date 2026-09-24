@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M Visuals · Juegos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Sora:wght@400;600;700&display=swap">
+<style>
+  :root{ --ink:#0b0c24; --panel:#151740; --panel-2:#1d2050; --text:#f6f6ff; --muted:#9296c4; --amber:#ffb238; --mint:#3ddc97; --line:rgba(255,255,255,.1); }
+  html{ color-scheme: dark; }
+  body{ margin:0; background:var(--ink); color:var(--text); font-family:'Sora',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif; font-size:16px; line-height:1.6; }
+  .wrap{ max-width:44rem; margin:0 auto; padding:48px 24px 80px; }
+  header{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:32px; }
+  .brand{ display:flex; align-items:center; gap:14px; }
+  .brand canvas{ width:44px; height:44px; }
+  .brand b{ font-family:'Unbounded',sans-serif; font-weight:900; font-size:22px; letter-spacing:.02em; }
+  .lang{ display:flex; gap:6px; background:var(--panel); padding:4px; border-radius:999px; }
+  .lang button{ border:0; background:transparent; color:var(--muted); font:600 13px 'Sora',sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .lang button[aria-pressed="true"]{ background:var(--amber); color:#1a1000; }
+  .lang button:focus-visible{ outline:2px solid var(--mint); outline-offset:2px; }
+  h1{ font-family:'Unbounded',sans-serif; font-weight:900; font-size:clamp(28px,5vw,38px); line-height:1.15; margin:0 0 6px; text-wrap:balance; }
+  .date{ color:var(--muted); font-size:14px; margin:0 0 36px; }
+  h2{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:17px; margin:40px 0 12px; padding-top:20px; border-top:1px solid var(--line); text-wrap:balance; }
+  p{ margin:0 0 14px; max-width:65ch; }
+  ul{ margin:0 0 14px; padding-left:22px; max-width:65ch; }
+  li{ margin-bottom:6px; }
+  .grid{ display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0 20px; }
+  .card{ background:var(--panel); border-radius:16px; padding:16px 18px; }
+  .card b{ display:block; font-family:'Unbounded',sans-serif; font-weight:700; font-size:13px; margin-bottom:6px; }
+  .card span{ color:var(--muted); font-size:14px; }
+  .card.ok b{ color:var(--mint); } .card.ads b{ color:var(--amber); }
+  .contact{ background:var(--panel-2); border-radius:16px; padding:16px 18px; margin-top:20px; }
+  .contact code{ font-family:'Sora',sans-serif; background:rgba(255,178,56,.14); color:var(--amber); padding:2px 8px; border-radius:6px; }
+  [hidden]{ display:none !important; }
+  @media (min-width:640px){ .grid{ grid-template-columns:1fr 1fr; } }
+  .faq > b{ display:block; font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; margin:22px 0 6px; }
+  a{ color:var(--amber); }
+</style>
+</head><body>
+<div class="wrap">
+  <header>
+    <div class="brand"><canvas id="wheel" width="132" height="132" aria-hidden="true"></canvas><b>M VISUALS</b></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="btn-es" aria-pressed="true" onclick="setLang('es')">Español</button>
+      <button id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+    </div>
+  </header>
+  <section id="es" lang="es">
+    <h1>M Visuals · Juegos</h1>
+    <p class="date">Juegos para iPhone y iPad</p>
+    <div class="grid">
+      <div class="card ok"><b>ORBIT</b><span>Puzzle de bloques en una rueda: completa anillos y rayos, encadena combos y entra en Supernova. Gratis.</span></div>
+      <div class="card ads"><b>FLICK</b><span>Lanza bloques desde cualquier borde, junta 3 del mismo color y mira cómo todo se inclina en cadenas. Gratis.</span></div>
+    </div>
+    <ul>
+      <li><a href="orbit/">Soporte de ORBIT</a></li>
+      <li><a href="https://marvalre.github.io/orbit-privacy/">Política de privacidad de ORBIT</a></li>
+      <li><a href="flick/">Soporte de FLICK</a></li>
+      <li><a href="https://marvalre.github.io/flick-privacy/">Política de privacidad de FLICK</a></li>
+    </ul>
+    <div class="contact"><b>Contacto</b><br><code>lockerreels@gmail.com</code></div>
+  </section>
+  <section id="en" lang="en" hidden>
+    <h1>M Visuals · Games</h1>
+    <p class="date">Games for iPhone and iPad</p>
+    <div class="grid">
+      <div class="card ok"><b>ORBIT</b><span>Block puzzle on a wheel: fill rings and spokes, chain combos and go Supernova. Free.</span></div>
+      <div class="card ads"><b>FLICK</b><span>Flick blocks in from any edge, match 3 of a color and watch the whole board tilt into chains. Free.</span></div>
+    </div>
+    <ul>
+      <li><a href="orbit/">ORBIT support</a></li>
+      <li><a href="https://marvalre.github.io/orbit-privacy/">ORBIT privacy policy</a></li>
+      <li><a href="flick/">FLICK support</a></li>
+      <li><a href="https://marvalre.github.io/flick-privacy/">FLICK privacy policy</a></li>
+    </ul>
+    <div class="contact"><b>Contact</b><br><code>lockerreels@gmail.com</code></div>
+  </section>
+</div>
+<script>
+  function setLang(l){
+    document.getElementById('es').hidden = l !== 'es';
+    document.getElementById('en').hidden = l !== 'en';
+    document.getElementById('btn-es').setAttribute('aria-pressed', String(l === 'es'));
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(l === 'en'));
+    document.documentElement.lang = l;
+    document.title = l === 'es' ? 'M Visuals · Juegos' : 'M Visuals · Games';
+    try { localStorage.setItem('mv.site.lang', l); } catch(e){}
+  }
+  try { const saved = localStorage.getItem('mv.site.lang'); setLang(saved || ((navigator.language||'es').toLowerCase().startsWith('es') ? 'es' : 'en')); } catch(e){}
+  // mini rueda del juego como marca
+  (function(){
+    const c = document.getElementById('wheel'), ctx = c.getContext('2d'), S = 132, cx = S/2, cy = S/2, R = 62, r0 = 18, rw = (R - r0)/4;
+    const cols = ['#ff5c8a','#ffb238','#3ddc97','#45c7ff','#a66cff','#ff7a3d','#ffe94d'];
+    ctx.fillStyle = '#151740'; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI*2); ctx.fill();
+    for (let r = 0; r < 4; r++) for (let s = 0; s < 10; s++){
+      const a0 = -Math.PI/2 + s*(Math.PI*2/10) + 0.05, a1 = a0 + Math.PI*2/10 - 0.1;
+      const ri = r0 + r*rw + 1.5, ro = ri + rw - 3;
+      ctx.beginPath(); ctx.arc(cx, cy, ro, a0, a1); ctx.arc(cx, cy, ri, a1, a0, true); ctx.closePath();
+      ctx.fillStyle = ((r*3 + s) % 4 === 0) ? 'rgba(255,255,255,.06)' : cols[(r*2 + s) % cols.length]; ctx.fill();
+    }
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0*0.9); g.addColorStop(0, '#fff'); g.addColorStop(0.5, '#a66cff'); g.addColorStop(1, '#4a2a9a');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r0*0.9, 0, Math.PI*2); ctx.fill();
+  })();
+</script>
+</body></html>
