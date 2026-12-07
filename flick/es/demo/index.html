@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#121022">
+  <title>Juega FLICK en el navegador · Demo de puzzle de colores</title>
+  <meta name="description" content="Prueba una ronda de hasta 12 lanzamientos de FLICK. Desliza, junta bloques del mismo color y busca una cadena.">
+  <link rel="canonical" href="https://marvalre.github.io/flick/es/demo/">
+  <link rel="alternate" hreflang="es" href="https://marvalre.github.io/flick/es/demo/">
+  <link rel="alternate" hreflang="en" href="https://marvalre.github.io/flick/en/demo/">
+  <link rel="icon" href="../../assets/icon-180.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/core.js"></script>
+  <script defer src="../../assets/art.js"></script>
+  <script defer src="../../assets/demo-model.js"></script>
+  <script defer src="../../assets/demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="../../es/"><img src="../../assets/icon-180.png" alt="" width="38" height="38"><span>FLICK</span></a>
+    <nav>
+      <a href="../../es/como-jugar/">Cómo jugar</a>
+      <a href="../../es/demo/" aria-current="page">Jugar demo</a>
+      <a class="locale" href="../../en/demo/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="shell demo-layout" data-demo-copy="{&quot;ready&quot;:&quot;Elige un borde o toca un destino.&quot;,&quot;blocked&quot;:&quot;Ese destino no es alcanzable desde un borde.&quot;,&quot;cancel&quot;:&quot;Lanzamiento cancelado.&quot;,&quot;chain&quot;:&quot;Cadena ×{n} · +{points}&quot;,&quot;pop&quot;:&quot;Grupo despejado · +{points}&quot;,&quot;noPop&quot;:&quot;Bloque colocado.&quot;,&quot;swapped&quot;:&quot;Piezas intercambiadas.&quot;,&quot;limit&quot;:&quot;Llegaste al límite de 12 lanzamientos.&quot;,&quot;noLanes&quot;:&quot;Se cerraron todos los bordes.&quot;,&quot;total&quot;:&quot;{points} puntos · {moves} lanzamientos · Mejor cadena ×{chain}&quot;,&quot;rows&quot;:&quot;Fila {n}&quot;,&quot;sides&quot;:[&quot;Borde superior&quot;,&quot;Borde derecho&quot;,&quot;Borde inferior&quot;,&quot;Borde izquierdo&quot;],&quot;blocks&quot;:[&quot;Círculo coral&quot;,&quot;Triángulo amarillo&quot;,&quot;Cuadrado azul&quot;,&quot;Rombo menta&quot;,&quot;Estrella violeta&quot;],&quot;stone&quot;:&quot;Piedra&quot;,&quot;prism&quot;:&quot;Prisma&quot;,&quot;empty&quot;:&quot;Vacía&quot;,&quot;paused&quot;:&quot;En pausa&quot;,&quot;after&quot;:&quot;En {n}&quot;,&quot;current&quot;:&quot;Actual&quot;,&quot;next&quot;:&quot;Siguiente&quot;,&quot;later&quot;:&quot;Después&quot;}">
+  <header class="page-title"><h1>Juega una ronda</h1><p class="lede">Tienes hasta 12 lanzamientos. La ronda termina antes si se tapan todos los bordes.</p></header>
+  <div class="game-panel" data-game hidden>
+    <div class="board-stats">
+      <div><span>Puntos</span><output data-score>0</output></div>
+      <div><span>Lanzamientos</span><output data-moves>0 / 12</output></div>
+      <div><span>Próxima oleada</span><output data-wave>–</output></div>
+    </div>
+    <canvas class="board" data-board width="528" height="528" tabindex="0" aria-label="Tablero de FLICK" aria-describedby="board-controls keyboard-controls"></canvas>
+    <div class="queue">
+      <div class="piece"><canvas data-piece width="45" height="45" aria-hidden="true"></canvas><span>Actual</span></div>
+      <button type="button" class="piece swap" data-swap aria-label="Intercambiar con la siguiente pieza"><canvas data-piece width="45" height="45" aria-hidden="true"></canvas><span>Siguiente <span aria-hidden="true">⇄</span></span></button>
+      <div class="piece"><canvas data-piece width="45" height="45" aria-hidden="true"></canvas><span>Después</span></div>
+    </div>
+    <p class="live-status" data-status role="status">Elige un borde o toca un destino.</p>
+    <section class="end-panel" data-end hidden aria-labelledby="round-end" tabindex="-1">
+      <h2 id="round-end">Fin de la ronda</h2><p data-reason></p><p data-total></p>
+      <button class="button primary" type="button" data-retry>Repetir ronda</button>
+      <span class="store-status"><span class="availability-dot" aria-hidden="true"></span> Próximamente en App Store</span>
+    </section>
+    <details class="access-controls" data-access>
+      <summary>Tablero en texto y controles con selector</summary>
+      <label for="flick-lane">Carril libre</label>
+      <div class="access-actions"><select id="flick-lane" data-lane></select><button type="button" class="button secondary" data-launch>Lanzar</button></div>
+      <p data-queue-text></p>
+      <ol data-board-text></ol>
+    </details>
+  </div>
+  <aside class="demo-instructions">
+    <p id="board-controls">Desliza sobre el tablero, toca una flecha del borde o un destino alcanzable. Vuelve al inicio del gesto o a la pieza actual y suelta para cancelar.</p>
+    <p id="keyboard-controls" class="muted">Con teclado, elige un carril con 1–7 y lanza con una flecha. También puedes usar el selector de carriles debajo del tablero.</p>
+    <details class="hint"><summary>Ver una pista para la primera cadena</summary><p>Con el tablero inicial y la pieza amarilla actual, lanza desde la primera fila del borde derecho. Mira cómo el primer grupo amarillo deja que el tablero se deslice a la izquierda y se forme un segundo grupo.</p></details>
+    <p class="muted">El tablero inicial es fijo. La ronda es independiente y no se sincroniza con la app.</p>
+    <span class="store-status"><span class="availability-dot" aria-hidden="true"></span> Próximamente en App Store</span>
+    <a class="text-link" href="../../es/como-jugar/">Cómo jugar <span aria-hidden="true">→</span></a>
+  </aside>
+  <noscript><p>Activa JavaScript para jugar o lee la guía.</p></noscript>
+</main>
+<footer class="shell site-footer"><a href="../../">FLICK</a>
+    <div><a href="../../soporte/#es">Soporte</a><a href="https://marvalre.github.io/flick-privacy/">Privacidad</a></div></footer>
+</body>
+</html>

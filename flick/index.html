@@ -1,111 +1,28 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FLICK Soporte</title>
-<meta name="description" content="Soporte de FLICK, el puzzle de lanzar bloques y encadenar explosiones.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;600;800&display=swap">
-<style>
-  :root{ color-scheme: dark; --ink:#110d22; --panel:#1b1633; --panel-2:#241d44; --text:#f7f4ff; --muted:#a39cc9; --gold:#ffc633; --mint:#22f4cb; --line:rgba(255,255,255,.1); }
-  body{ margin:0; background:var(--ink); color:var(--text); font-family:'Figtree',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif; font-size:16px; line-height:1.6; }
-  .wrap{ max-width:44rem; margin:0 auto; padding:48px 20px 80px; }
-  header{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:32px; }
-  .brand canvas{ width:170px; height:40px; display:block; }
-  .lang{ display:flex; gap:6px; background:var(--panel); padding:4px; border-radius:999px; }
-  .lang button{ border:0; background:transparent; color:var(--muted); font:800 13px 'Figtree',sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; }
-  .lang button[aria-pressed="true"]{ background:var(--gold); color:#3d2300; }
-  .lang button:focus-visible{ outline:2px solid var(--mint); outline-offset:2px; }
-  h1{ font-family:'Bungee',sans-serif; font-weight:400; font-size:clamp(26px,5vw,36px); line-height:1.15; margin:0 0 6px; text-wrap:balance; }
-  .date{ color:var(--muted); font-size:14px; margin:0 0 28px; }
-  h2{ font-family:'Bungee',sans-serif; font-weight:400; font-size:17px; margin:40px 0 12px; padding-top:20px; border-top:1px solid var(--line); text-wrap:balance; }
-  p{ margin:0 0 14px; max-width:65ch; }
-  a{ color:var(--gold); }
-  .contact{ background:var(--panel-2); border-radius:16px; padding:16px 18px; box-shadow:0 4px 0 #0c0919; }
-  .contact code{ font-family:'Figtree',sans-serif; font-weight:800; background:rgba(255,198,51,.14); color:var(--gold); padding:2px 8px; border-radius:6px; user-select:all; }
-  .faq > b{ display:block; font-weight:800; font-size:16px; margin:22px 0 4px; }
-  .faq > p{ color:#d9d4f2; }
-  [hidden]{ display:none !important; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#121022">
+  <title>FLICK · Puzzle de bloques / Color block puzzle</title>
+  <meta name="description" content="FLICK para iPhone y iPad. Juega la demo web, elige tu idioma o visita el soporte del juego.">
+  <link rel="canonical" href="https://marvalre.github.io/flick/">
+  <link rel="alternate" hreflang="es" href="https://marvalre.github.io/flick/es/">
+  <link rel="alternate" hreflang="en" href="https://marvalre.github.io/flick/en/">
+  <link rel="alternate" hreflang="x-default" href="https://marvalre.github.io/flick/">
+  <link rel="icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./assets/site.css">
+
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><canvas id="logo" width="340" height="80" aria-label="FLICK" role="img"></canvas></div>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button id="btn-es" aria-pressed="true" onclick="setLang('es')">Español</button>
-      <button id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
-    </div>
-  </header>
-
-  <section id="es" lang="es">
-    <h1>Soporte</h1>
-    <p class="date">FLICK · puzzle de lanzar bloques y encadenar explosiones · iPhone y iPad</p>
-    <div class="contact"><b>¿Necesitas ayuda?</b><br>Escríbenos a <code>lockerreels@gmail.com</code> y te respondemos lo antes posible. Si puedes, cuéntanos tu modelo de iPhone o iPad y qué pasó.</div>
-    <h2>Preguntas frecuentes</h2>
-    <div class="faq">
-      <b>¿Cómo se juega?</b><p>Desliza el dedo sobre el tablero: el bloque entra por el borde hacia donde deslizas, por la fila o columna bajo tu dedo, y avanza hasta chocar. Junta 3 o más del mismo color que se toquen por un lado y explotan; después todo el tablero se inclina hacia donde lanzaste y pueden salir cadenas. La partida termina cuando no queda ningún borde libre. Tienes una guía en <b>Ajustes → Cómo se juega</b>.</p>
-      <b>¿Qué son las piedras?</b><p>Llegan con las oleadas. Se rompen haciendo explotar colores a su lado; las piedras duras aguantan dos golpes.</p>
-      <b>¿Se guarda mi progreso?</b><p>Sí, en tu dispositivo: récord, estadísticas, skins, logros, racha y la partida en curso (la libre y la del reto, por separado). No hay cuentas ni copia en la nube, así que si borras la app se pierde.</p>
-      <b>¿Qué es el reto del día?</b><p>Un tablero ya empezado, igual para todos, con una misión y lanzamientos contados. Cambia cada día a medianoche (hora de tu dispositivo) y puedes intentarlo las veces que quieras.</p>
-      <b>¿Cómo funciona la racha?</b><p>Cuenta los días seguidos en que juegas al menos una partida (libre o del reto). Si un día no juegas, vuelve a empezar.</p>
-      <b>¿Funciona sin internet?</b><p>Sí, se juega sin conexión. Los anuncios solo aparecen si hay internet.</p>
-      <b>¿Por qué veo anuncios?</b><p>FLICK es gratis gracias a los anuncios: uno breve de vez en cuando al terminar partidas, y un video opcional para seguir una partida perdida. Si el video no carga, sigues igual. Puedes pedir anuncios no personalizados rechazando el seguimiento cuando iOS lo pregunte; en Europa, además, desde <b>Ajustes → Privacidad de anuncios</b>.</p>
-      <b>No quiero el aviso del reto diario</b><p>El recordatorio de las 19:00 se apaga en <b>Ajustes del iPhone → Notificaciones → FLICK</b>. Si ya cumpliste el reto ese día, no te avisa.</p>
-      <b>Distingo mal algunos colores</b><p>La paleta está elegida para daltonismo rojo-verde y cada color lleva un símbolo propio. Actívalo o desactívalo en <b>Ajustes → Símbolos en los bloques</b>.</p>
-      <b>El sonido o la vibración no funcionan</b><p>Revisa que estén activados en <b>Ajustes</b> dentro del juego y que el iPhone no esté en silencio.</p>
-    </div>
-    <h2>Privacidad</h2>
-    <p>Lee cómo tratamos los datos en la <a href="https://marvalre.github.io/flick-privacy/">política de privacidad</a>.</p>
-  </section>
-
-  <section id="en" lang="en" hidden>
-    <h1>Support</h1>
-    <p class="date">FLICK · flick blocks, chain explosions · iPhone and iPad</p>
-    <div class="contact"><b>Need help?</b><br>Write to <code>lockerreels@gmail.com</code> and we'll get back to you as soon as we can. If possible, tell us your iPhone or iPad model and what happened.</div>
-    <h2>FAQ</h2>
-    <div class="faq">
-      <b>How do I play?</b><p>Swipe on the board: the block enters from the edge in the direction you swipe, along the row or column under your finger, and slides until it hits something. Get 3 or more of a color touching side by side and they pop; then the whole board tilts the way you flicked and chains can follow. The game ends when no edge is left to flick from. There's a guide in <b>Settings → How to play</b>.</p>
-      <b>What are stones?</b><p>They arrive with the waves. Break them by popping colors next to them; hard stones take two hits.</p>
-      <b>Is my progress saved?</b><p>Yes, on your device: best score, stats, skins, achievements, streak and the game in progress (free play and the daily challenge, separately). There are no accounts or cloud backup, so deleting the app erases it.</p>
-      <b>What's the daily challenge?</b><p>A board that's already in play, the same for everyone, with a mission and a limited number of flicks. It changes every day at midnight (your device's time) and you can try it as many times as you like.</p>
-      <b>How does the streak work?</b><p>It counts the days in a row you play at least one game (free play or the daily challenge). Miss a day and it starts over.</p>
-      <b>Does it work offline?</b><p>Yes, you can play without a connection. Ads only show when you're online.</p>
-      <b>Why do I see ads?</b><p>FLICK is free thanks to ads: a short one now and then after games, and an optional video to keep a lost game going. If the video doesn't load, you keep playing anyway. You can get non-personalized ads by declining tracking when iOS asks; in Europe, also from <b>Settings → Ad privacy</b>.</p>
-      <b>I don't want the daily reminder</b><p>Turn off the 7 pm reminder in <b>iPhone Settings → Notifications → FLICK</b>. If you've already completed that day's challenge, it won't remind you.</p>
-      <b>Some colors are hard for me to tell apart</b><p>The palette is picked for red-green color blindness and every color has its own symbol. Turn it on or off in <b>Settings → Symbols on blocks</b>.</p>
-      <b>Sound or vibration don't work</b><p>Check they're on in the game's <b>Settings</b> and that your iPhone isn't on silent.</p>
-    </div>
-    <h2>Privacy</h2>
-    <p>Read how we handle data in the <a href="https://marvalre.github.io/flick-privacy/">privacy policy</a>.</p>
-  </section>
-</div>
-<script>
-  function setLang(l){
-    document.getElementById('es').hidden = l !== 'es';
-    document.getElementById('en').hidden = l !== 'en';
-    document.getElementById('btn-es').setAttribute('aria-pressed', String(l === 'es'));
-    document.getElementById('btn-en').setAttribute('aria-pressed', String(l === 'en'));
-    document.documentElement.lang = l;
-    document.title = l === 'es' ? 'FLICK Soporte' : 'FLICK Support';
-    try { localStorage.setItem('flick.support.lang', l); } catch (e){}
-  }
-  (function(){ let saved = null; try { saved = localStorage.getItem('flick.support.lang'); } catch (e){}
-    setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en')); })();
-  // Logo del juego: cada letra en un bloque con volumen (mismos colores que el juego)
-  (function draw(){
-    const c = document.getElementById('logo'), g = c.getContext('2d'), cols = ['#ff4050','#ffbf2a','#199fff','#22f4cb','#7b22ee'];
-    const shade = (h, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
-    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-    g.clearRect(0, 0, 340, 80);
-    'FLICK'.split('').forEach((ch, i) => { const x = 4 + i * 66, s = 62;
-      g.fillStyle = shade(cols[i], .45); rr(x, 10, s, s - 4, 14); g.fill();
-      g.fillStyle = cols[i]; rr(x, 4, s, s - 8, 14); g.fill();
-      g.fillStyle = 'rgba(255,255,255,.3)'; rr(x + 7, 8, s - 14, 12, 6); g.fill();
-      g.font = '38px Bungee, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = shade(cols[i], .5); g.fillText(ch, x + s / 2, 38); g.fillStyle = '#fff'; g.fillText(ch, x + s / 2, 36); });
-    if (document.fonts && !draw.done){ draw.done = true; document.fonts.ready.then(draw); }
-  })();
-</script>
+<header class="site-header"><div class="shell header-inner"><a class="wordmark" href="./"><img src="./assets/icon-180.png" alt="" width="38" height="38"><span>FLICK</span></a><nav><a href="./soporte/">Soporte / Support</a></nav></div></header>
+<main id="contenido" class="shell narrow selector">
+      <h1>FLICK</h1><p class="lede">Puzzle de bloques para iPhone y iPad<br><span lang="en">Color block puzzle for iPhone and iPad</span></p>
+      <div class="hero-actions"><a class="button primary" href="./es/" hreflang="es">Español</a>
+        <a class="button secondary" href="./en/" hreflang="en" lang="en">English</a></div>
+    </main>
+<footer class="shell site-footer"><a href="./">FLICK</a>
+    <div><a href="./soporte/#es">Soporte</a><a href="https://marvalre.github.io/flick-privacy/">Privacidad</a></div></footer>
 </body>
 </html>
